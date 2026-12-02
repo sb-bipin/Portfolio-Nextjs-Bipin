@@ -35,16 +35,27 @@ export function Contact() {
     defaultValues: { name: "", email: "", message: "" },
   });
 
-  const onSubmit = (values: FormValues) => {
-    const subject = encodeURIComponent(`Portfolio inquiry from ${values.name}`);
-    const body = encodeURIComponent(
-      `${values.message}\n\n— ${values.name}\n${values.email}`,
-    );
-    window.location.assign(
-      `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${subject}&body=${body}`,
-    );
-    toast.success("Opening Gmail…");
-    reset();
+  const onSubmit = async (values: FormValues) => {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const data = (await response.json()) as { success?: boolean; error?: string };
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || "Failed to send message.");
+      }
+
+      toast.success("Message sent successfully.");
+      reset();
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to send message.";
+      toast.error(message);
+    }
   };
 
   const copyEmail = async () => {
@@ -146,7 +157,7 @@ export function Contact() {
                   Send a message
                 </h3>
                 <p className="mt-1.5 text-sm text-muted">
-                  This opens Gmail with everything filled in for you.
+                  I&apos;ll get back to you as soon as I can.
                 </p>
               </div>
 
@@ -219,7 +230,7 @@ export function Contact() {
                 disabled={isSubmitting}
                 className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-colors hover:bg-accent hover:text-white disabled:opacity-60"
               >
-                {isSubmitting ? "Preparing…" : "Send message"}
+                {isSubmitting ? "Sending…" : "Send message"}
                 {isSubmitting ? null : (
                   <Check className="size-4" aria-hidden="true" />
                 )}

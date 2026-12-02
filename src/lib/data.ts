@@ -57,7 +57,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Data",
     description: "Schemas, queries, and the details in between.",
-    items: ["SQL Server", "MySQL", "Database Design"],
+    items: ["SQL Server", "MySQL", "MSSQL", "Database Design"],
   },
   {
     title: "Tooling",
@@ -67,7 +67,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Exploring",
     description: "Always adding something new to the toolkit.",
-    items: ["Django", "Python", "Java", "React.js"],
+    items: ["Django", "Python", "Java", "React.js", "Next.js"],
   },
 ];
 
@@ -248,7 +248,7 @@ export const education: TimelineEntry[] = [
 ];
 
 export const stats = [
-  { value: "3+", label: "Years in software" },
-  { value: "6", label: "Selected projects" },
+  { value: "2+", label: "Years in software" },
+  { value: "5+", label: "Selected projects" },
   { value: "10+", label: "Technologies" },
 ];
